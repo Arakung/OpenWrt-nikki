@@ -1141,3 +1141,27 @@ msgstr "Имя пользователя"
 #: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/app.js:128
 msgid "procd Config"
 msgstr "Настройки procd"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:464
+msgid "Choose a provider and a node or proxy group as its dialer; the chain applies to all nodes from that provider."
+msgstr "Выберите провайдера и узел или группу прокси как промежуточный прокси; цепочка применяется ко всем узлам этого провайдера."
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:479
+msgid "Dialer Proxy (Node or Group)"
+msgstr "Прокси для подключения (узел или группа)"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:464
+msgid "Edit Proxy Chains"
+msgstr "Настроить цепочки прокси"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:461
+msgid "Enable Proxy Chains"
+msgstr "Включить цепочки прокси"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:459
+msgid "Proxy Chain Config"
+msgstr "Настройка цепочек прокси"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:476
+msgid "Proxy Provider Name"
+msgstr "Имя провайдера прокси"

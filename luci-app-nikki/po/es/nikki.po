@@ -1142,3 +1142,27 @@ msgstr "Nombre de usuario"
 #: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/app.js:128
 msgid "procd Config"
 msgstr "Configuración de procd"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:464
+msgid "Choose a provider and a node or proxy group as its dialer; the chain applies to all nodes from that provider."
+msgstr "Elija un proveedor y un nodo o grupo de proxies como marcador de salida; la cadena se aplica a todos sus nodos."
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:479
+msgid "Dialer Proxy (Node or Group)"
+msgstr "Proxy de conexión (nodo o grupo)"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:464
+msgid "Edit Proxy Chains"
+msgstr "Editar cadenas de proxy"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:461
+msgid "Enable Proxy Chains"
+msgstr "Activar cadenas de proxy"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:459
+msgid "Proxy Chain Config"
+msgstr "Configuración de cadena de proxy"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:476
+msgid "Proxy Provider Name"
+msgstr "Nombre del proveedor de proxy"

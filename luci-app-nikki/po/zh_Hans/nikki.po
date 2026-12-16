@@ -1141,3 +1141,27 @@ msgstr "用户名"
 #: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/app.js:128
 msgid "procd Config"
 msgstr "procd 配置"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:464
+msgid "Choose a provider and a node or proxy group as its dialer; the chain applies to all nodes from that provider."
+msgstr "选择代理提供者和作为前置代理的节点或代理组；该提供者中的所有节点都会通过它连接。"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:479
+msgid "Dialer Proxy (Node or Group)"
+msgstr "前置代理（节点或代理组）"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:464
+msgid "Edit Proxy Chains"
+msgstr "编辑代理链"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:461
+msgid "Enable Proxy Chains"
+msgstr "启用代理链"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:459
+msgid "Proxy Chain Config"
+msgstr "代理链配置"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:476
+msgid "Proxy Provider Name"
+msgstr "代理提供者名称"

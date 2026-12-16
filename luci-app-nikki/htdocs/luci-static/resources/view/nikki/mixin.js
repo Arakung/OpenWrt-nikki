@@ -456,6 +456,30 @@ return view.extend({
         so = o.subsection.option(form.Flag, 'overwrite_destination', _('Overwrite Destination'));
         so.rmempty = false;
 
+        s.tab('proxy_chain', _('Proxy Chain Config'));
+
+        o = s.taboption('proxy_chain', form.Flag, 'proxy_chain', _('Enable Proxy Chains'));
+        o.rmempty = false;
+
+        o = s.taboption('proxy_chain', form.SectionValue, '_proxy_chains', form.TableSection, 'proxy_chain', _('Edit Proxy Chains'));
+        o.retain = true;
+        o.depends('proxy_chain', '1');
+        o.description = _('Choose a provider and a node or proxy group as its dialer; the chain applies to all nodes from that provider.');
+
+        o.subsection.addremove = true;
+        o.subsection.anonymous = true;
+        o.subsection.sortable = true;
+
+        so = o.subsection.option(form.Flag, 'enabled', _('Enable'));
+        so.default = '1';
+        so.rmempty = false;
+
+        so = o.subsection.option(form.Value, 'provider', _('Proxy Provider Name'));
+        so.rmempty = false;
+
+        so = o.subsection.option(form.Value, 'dialer_proxy', _('Dialer Proxy (Node or Group)'));
+        so.rmempty = false;
+
         s.tab('rule', _('Rule Config'));
 
         o = s.taboption('rule', form.Flag, 'rule_provider', _('Append Rule Provider'));
