@@ -13,10 +13,56 @@ return view.extend({
         return Promise.all([
             uci.load('nikki'),
             network.getNetworks(),
+            L.resolveDefault(nikki.profile({
+                'proxies': [],
+                'proxy-groups': [],
+                'proxy-providers': {},
+            }), {}).then((profile) => L.resolveDefault(nikki.api('GET', '/proxies'), {}).then((api) => ({
+                profile: profile,
+                api: api,
+            }))),
         ]);
     },
     render: function (data) {
         const networks = data[1];
+        const profile = data[2]?.profile ?? {};
+        const apiProxies = data[2]?.api?.proxies ?? {};
+        const proxyProviders = profile['proxy-providers'] ?? {};
+        const proxies = {};
+        const proxyGroups = {};
+
+        for (const proxy of profile.proxies ?? []) {
+            if (proxy.name && proxy.type) {
+                proxies[proxy.name] = proxy.type;
+            }
+        }
+
+        for (const group of profile['proxy-groups'] ?? []) {
+            if (group.name && group.type) {
+                proxyGroups[group.name] = group.type;
+            }
+        }
+
+        const proxyGroupTypes = ['selector', 'urltest', 'fallback', 'loadbalance', 'relay'];
+        const excludedProxyTypes = ['direct', 'reject', 'reject-drop', 'pass', 'compatible'];
+        const excludedProxyNames = ['DIRECT', 'REJECT', 'REJECT-DROP', 'PASS', 'COMPATIBLE', 'GLOBAL'];
+
+        for (const name in apiProxies) {
+            const proxy = apiProxies[name];
+            if (proxy?.type) {
+                const type = proxy.type.toLowerCase();
+                if (excludedProxyTypes.includes(type) || excludedProxyNames.includes(name)) {
+                    delete proxies[name];
+                    delete proxyGroups[name];
+                } else if (proxyGroupTypes.includes(type)) {
+                    delete proxies[name];
+                    proxyGroups[name] = proxy.type;
+                } else {
+                    delete proxyGroups[name];
+                    proxies[name] = proxy.type;
+                }
+            }
+        }
 
         let m, s, o, so;
 
@@ -464,7 +510,7 @@ return view.extend({
         o = s.taboption('proxy_chain', form.SectionValue, '_proxy_chains', form.TableSection, 'proxy_chain', _('Edit Proxy Chains'));
         o.retain = true;
         o.depends('proxy_chain', '1');
-        o.description = _('Choose a provider and a node or proxy group as its dialer; the chain applies to all nodes from that provider.');
+        o.description = _('Choose a provider and a node or group from the active Mihomo configuration. Start Nikki to load nodes supplied by subscriptions.');
 
         o.subsection.addremove = true;
         o.subsection.anonymous = true;
@@ -474,11 +520,39 @@ return view.extend({
         so.default = '1';
         so.rmempty = false;
 
-        so = o.subsection.option(form.Value, 'provider', _('Proxy Provider Name'));
+        so = o.subsection.option(form.ListValue, 'provider', _('Proxy Provider Name'));
+        so.optional = true;
+        so.placeholder = _('Select a provider');
         so.rmempty = false;
 
-        so = o.subsection.option(form.Value, 'dialer_proxy', _('Dialer Proxy (Node or Group)'));
+        for (const provider in proxyProviders) {
+            so.value(provider);
+        }
+
+        for (const section of uci.sections('nikki', 'proxy_chain')) {
+            if (section.provider && !proxyProviders[section.provider]) {
+                so.value(section.provider);
+            }
+        }
+
+        so = o.subsection.option(form.ListValue, 'dialer_proxy', _('Dialer Proxy (Node or Group)'));
+        so.optional = true;
+        so.placeholder = _('Select a node or group');
         so.rmempty = false;
+
+        for (const name in proxies) {
+            so.value(name, '%s (%s)'.format(name, proxies[name]));
+        }
+
+        for (const name in proxyGroups) {
+            so.value(name, '%s (%s)'.format(name, proxyGroups[name]));
+        }
+
+        for (const section of uci.sections('nikki', 'proxy_chain')) {
+            if (section.dialer_proxy && !proxies[section.dialer_proxy] && !proxyGroups[section.dialer_proxy]) {
+                so.value(section.dialer_proxy);
+            }
+        }
 
         s.tab('rule', _('Rule Config'));
 

@@ -1143,8 +1143,8 @@ msgid "procd Config"
 msgstr "procd 設定"
 
 #: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:464
-msgid "Choose a provider and a node or proxy group as its dialer; the chain applies to all nodes from that provider."
-msgstr "選擇代理提供者，以及作為前置代理的節點或代理群組；該提供者中的所有節點都會透過它連線。"
+msgid "Choose a provider and a node or group from the active Mihomo configuration. Start Nikki to load nodes supplied by subscriptions."
+msgstr "選擇目前 Mihomo 設定中的代理提供者和節點或策略群組。啟動 Nikki 後即可載入訂閱提供的節點。"
 
 #: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:479
 msgid "Dialer Proxy (Node or Group)"
@@ -1165,3 +1165,11 @@ msgstr "代理鏈設定"
 #: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:476
 msgid "Proxy Provider Name"
 msgstr "代理提供者名稱"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:502
+msgid "Select a node or group"
+msgstr "選擇節點或策略群組"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:488
+msgid "Select a provider"
+msgstr "選擇代理提供者"
