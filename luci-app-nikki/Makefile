@@ -1,10 +1,10 @@
 include $(TOPDIR)/rules.mk
 
 PKG_VERSION:=1.27.0
-PKG_RELEASE:=2
+PKG_RELEASE:=3
 
 LUCI_TITLE:=LuCI Support for nikki
-LUCI_DEPENDS:=+luci-base +nikki
+LUCI_DEPENDS:=+luci-base +nikki +rpcd-mod-ucode
 
 include $(TOPDIR)/feeds/luci/luci.mk
 
