@@ -17,6 +17,7 @@ Transparent Proxy with Mihomo on OpenWrt.
 - Transparent Proxy (Redirect/TPROXY/TUN, IPv4 and/or IPv6)
 - Access Control
 - Profile Mixin
+- Proxy Chaining
 - Profile Editor
 - Scheduled Restart
 

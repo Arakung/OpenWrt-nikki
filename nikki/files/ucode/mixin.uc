@@ -149,6 +149,20 @@ if (uci_bool(uci.get('nikki', 'mixin', 'sniffer_sniff'))) {
 	});
 }
 
+if (uci_bool(uci.get('nikki', 'mixin', 'proxy_chain'))) {
+	config['proxy-providers'] = {};
+	uci.foreach('nikki', 'proxy_chain', (section) => {
+		if (!uci_bool(section.enabled) || !section.provider || !section.dialer_proxy) {
+			return;
+		}
+		config['proxy-providers'][section.provider] = {
+			override: {
+				'dialer-proxy': section.dialer_proxy,
+			},
+		};
+	});
+}
+
 config['profile'] = {};
 config['profile']['store-selected'] = uci_bool(uci.get('nikki', 'mixin', 'selection_cache'));
 config['profile']['store-fake-ip'] = uci_bool(uci.get('nikki', 'mixin', 'fake_ip_cache'));
