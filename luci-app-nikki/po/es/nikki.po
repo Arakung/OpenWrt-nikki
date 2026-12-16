@@ -1144,8 +1144,8 @@ msgid "procd Config"
 msgstr "Configuración de procd"
 
 #: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:464
-msgid "Choose a provider and a node or proxy group as its dialer; the chain applies to all nodes from that provider."
-msgstr "Elija un proveedor y un nodo o grupo de proxies como marcador de salida; la cadena se aplica a todos sus nodos."
+msgid "Choose a provider and a node or group from the active Mihomo configuration. Start Nikki to load nodes supplied by subscriptions."
+msgstr "Elija un proveedor y un nodo o grupo de la configuración activa de Mihomo. Inicie Nikki para cargar los nodos de las suscripciones."
 
 #: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:479
 msgid "Dialer Proxy (Node or Group)"
@@ -1166,3 +1166,11 @@ msgstr "Configuración de cadena de proxy"
 #: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:476
 msgid "Proxy Provider Name"
 msgstr "Nombre del proveedor de proxy"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:502
+msgid "Select a node or group"
+msgstr "Seleccione un nodo o grupo"
+
+#: applications/luci-app-nikki/htdocs/luci-static/resources/view/nikki/mixin.js:488
+msgid "Select a provider"
+msgstr "Seleccione un proveedor"
